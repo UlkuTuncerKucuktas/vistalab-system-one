@@ -11,7 +11,12 @@ from s1bench.prompt import options_of, render
 
 from . import DATA
 
-BASES = {"12b": "google/gemma-4-12b-it", "e4b": "google/gemma-4-E4B-it"}
+BASES = {
+    "12b": "google/gemma-4-12b-it",
+    "e4b": "google/gemma-4-E4B-it",
+    "bilge-9b": "BILGEM-AI/Bilge-9B-base",
+    "bilge-27b": "BILGEM-AI/Bilge-gemma3-27b-translate",
+}
 MIX = DATA / "mix" / "rgg.jsonl"
 RUNS = Path(__file__).parent.parent / "runs"
 LR = 5e-5
@@ -21,7 +26,7 @@ SEED = 13
 BATCH_SIZE = 32
 TOKENS_PER_PASS = 32768
 MAX_PROMPT_TOKENS = 4096
-LAYERS = r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
+LAYERS = r"(.*language_model|model)\.layers\..*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
 
 
 def examples(llm):
@@ -95,10 +100,12 @@ def train(size):
     warmup = len(batches) // 30
     schedule = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda step: min((step + 1) / warmup, (len(batches) - step) / (len(batches) - warmup)))
     print(f"{len(data)} questions, {len(batches)} steps", flush=True)
+    # the 27B's own weights leave less room on an 80 GB GPU
+    tokens = 8192 if size == "bilge-27b" else TOKENS_PER_PASS
     start, running = time.time(), 0.0
     for step, batch in enumerate(batches):
         # as many questions per forward pass as fit in the token budget; batches hold questions of similar length
-        per_pass = TOKENS_PER_PASS // max(len(ids) for ids, _, _ in batch)
+        per_pass = tokens // max(len(ids) for ids, _, _ in batch)
         for i in range(0, len(batch), per_pass):
             micro = batch[i : i + per_pass]
             logps, shown = letters(model, llm, table, micro)
