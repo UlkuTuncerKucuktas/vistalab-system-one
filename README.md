@@ -47,17 +47,17 @@ main tasks and by area, raw log-loss on the main tasks (lower is better).
 
 | Model | Accuracy | Raw log-loss | Routing | Opinion | Safety | Fact-checking | Judging | Workflow | Politics | Language | Knowledge |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| vistalab-system-one-12b | 77.6 | 0.59 | 88.8 | 65.0 | 92.9 | 54.5 | 83.3 | 89.3 | 82.0 | 80.4 | 74.1 |
-| vistalab-system-one-e4b | 75.4 | 0.62 | 87.8 | 63.3 | 92.1 | 57.5 | 79.5 | 89.7 | 76.6 | 76.3 | 66.4 |
-| system-one-bilge-27b | 78.9 | 0.54 | 89.5 | 65.9 | 92.3 | 58.9 | 82.5 | 89.8 | 86.8 | 81.0 | 76.9 |
-| system-one-bilge-9b | 71.6 | 0.70 | 81.5 | 59.6 | 89.7 | 49.2 | 79.6 | 87.4 | 72.6 | 73.8 | 59.5 |
-| Jev | 77.6 | 0.81 | 87.4 | 62.4 | 90.6 | 51.2 | 81.7 | 87.3 | 86.8 | 78.9 | 86.9 |
-| Gemma 4 12B (untrained) | 75.9 | 1.85 | 86.2 | 61.4 | 86.5 | 58.5 | 82.0 | 87.3 | 85.3 | 77.8 | 74.2 |
-| Gemma 4 E4B (untrained) | 68.9 | 1.61 | 83.2 | 59.1 | 81.7 | 44.4 | 72.0 | 86.1 | 80.2 | 69.1 | 63.0 |
-| Bilge-gemma3-27b-translate (untrained) | 73.3 | 0.69 | 86.1 | 62.3 | 77.0 | 47.5 | 76.2 | 87.0 | 88.8 | 77.7 | 74.3 |
-| Bilge-9B-base (untrained) | 53.2 | 1.17 | 61.3 | 48.9 | 25.8 | 35.5 | 65.0 | 76.9 | 56.2 | 58.3 | 54.2 |
+| vistalab-system-one-12b | 77.6 | 0.59 | 93.5 | 65.0 | 92.9 | 54.5 | 83.3 | 89.3 | 82.0 | 80.4 | 74.1 |
+| vistalab-system-one-e4b | 75.4 | 0.62 | 93.2 | 63.3 | 92.1 | 57.5 | 79.5 | 89.7 | 76.6 | 76.3 | 66.4 |
+| system-one-bilge-27b | 78.9 | 0.54 | 93.5 | 65.9 | 92.3 | 58.9 | 82.5 | 89.8 | 86.8 | 81.0 | 76.9 |
+| system-one-bilge-9b | 71.6 | 0.70 | 90.3 | 59.6 | 89.7 | 49.2 | 79.6 | 87.4 | 72.6 | 73.8 | 59.5 |
+| Jev | 77.6 | 0.58 | 91.7 | 62.4 | 90.6 | 51.2 | 81.7 | 87.3 | 86.8 | 78.9 | 86.9 |
+| Gemma 4 12B (untrained) | 75.9 | 1.85 | 90.5 | 61.4 | 86.5 | 58.5 | 82.0 | 87.3 | 85.3 | 77.8 | 74.2 |
+| Gemma 4 E4B (untrained) | 68.9 | 1.61 | 88.8 | 59.1 | 81.7 | 44.4 | 72.0 | 86.1 | 80.2 | 69.1 | 63.0 |
+| Bilge-gemma3-27b-translate (untrained) | 73.3 | 0.69 | 92.2 | 62.3 | 77.0 | 47.5 | 76.2 | 87.0 | 88.8 | 77.7 | 74.3 |
+| Bilge-9B-base (untrained) | 53.2 | 1.17 | 78.6 | 48.9 | 25.8 | 35.5 | 65.0 | 76.9 | 56.2 | 58.3 | 54.2 |
 
-The 12B reaches the same main-task accuracy as Jev with a lower raw log-loss, and the E4B is 6.5 points above its base
+The 12B reaches the same main-task accuracy as Jev with a similar raw log-loss, and the E4B is 6.5 points above its base
 model. Both are weaker than Jev on knowledge and politics, and the 12B is below its own base model on fact-checking and
 politics.
 
