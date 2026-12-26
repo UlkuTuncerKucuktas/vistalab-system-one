@@ -119,7 +119,8 @@ def train(size):
         if (step + 1) % 50 == 0:
             print(f"step {step + 1}/{len(batches)} loss {running / 50:.4f} {time.time() - start:.0f}s", flush=True)
             running = 0.0
-    model.save_pretrained(RUNS / f"vistalab-system-one-{size}")
+    name = f"system-one-{size}" if size.startswith("bilge") else f"vistalab-system-one-{size}"
+    model.save_pretrained(RUNS / name)
 
 
 if __name__ == "__main__":
